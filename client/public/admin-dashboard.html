@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GramaSetu - Admin Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <div class="dashboard-wrapper">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h2><i class="fa-solid fa-leaf"></i> GramaSetu</h2>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active"><i class="fa-solid fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="#" class="nav-item" onclick="logout()"><i class="fa-solid fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p>Overview of all panchayat complaints</p>
+                </div>
+                <div class="user-profile">
+                    <div class="avatar" style="background:#1d4ed8">A</div>
+                </div>
+            </header>
+
+            <div class="stats-grid" id="statsContainer">
+                <!-- Stats loaded here -->
+            </div>
+
+            <div class="table-container">
+                <div style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0;">
+                    <h2 style="margin: 0; font-size: 1.25rem;">All Complaints</h2>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Citizen</th>
+                            <th>Category</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Date</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminComplaintsList">
+                        <!-- Loaded via JS -->
+                        <tr><td colspan="7" style="text-align:center">Loading data...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Assigning -->
+    <div id="assignModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:100; align-items:center; justify-content:center;">
+        <div class="glass-panel" style="background:white; padding:2rem; width:100%; max-width:400px; border-radius:12px;">
+            <h3>Assign Complaint</h3>
+            <p id="modalComplaintTitle" style="margin-bottom: 1rem; color: var(--text-light);"></p>
+            <div id="modalAlert" class="alert"></div>
+            <div class="form-group">
+                <label>Update Status</label>
+                <select id="modalStatus" class="form-control">
+                    <option value="Pending">Pending</option>
+                    <option value="Assigned">Assigned</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Add Remark</label>
+                <textarea id="modalRemark" class="form-control" rows="3"></textarea>
+            </div>
+            <div style="display:flex; gap:1rem; margin-top:1.5rem;">
+                <button class="btn" style="background:#e2e8f0; color:#475569" onclick="closeModal()">Cancel</button>
+                <button class="btn btn-primary" id="saveBtn" onclick="saveAssignment()">Save Changes</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

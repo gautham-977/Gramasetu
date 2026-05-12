@@ -1,0 +1,19 @@
+const ROLES = {
+  CITIZEN: 'citizen',
+  WARD_MEMBER: 'ward_member',
+  DEPARTMENT_OFFICIAL: 'department_official',
+  PANCHAYAT_ADMIN: 'panchayat_admin',
+  DISTRICT_ADMIN: 'district_admin',
+  SUPER_ADMIN: 'super_admin'
+};
+
+const USER_ROLES = [ROLES.CITIZEN];
+const OFFICIAL_ROLES = [ROLES.DEPARTMENT_OFFICIAL, ROLES.WARD_MEMBER];
+const ADMIN_ROLES = [ROLES.PANCHAYAT_ADMIN, ROLES.DISTRICT_ADMIN, ROLES.SUPER_ADMIN];
+
+module.exports = {
+  ROLES,
+  USER_ROLES,
+  OFFICIAL_ROLES,
+  ADMIN_ROLES
+};
